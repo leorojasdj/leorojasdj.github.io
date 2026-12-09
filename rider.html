@@ -176,6 +176,27 @@
   .specifics li.checked{border-color:var(--green-bright); background:#0c1a0f;}
   .sources{font-size:13px; color:var(--gray-mid); font-weight:600; margin:14px 6px 0; line-height:1.55;}
   .sources a{color:#7ED492;}
+  /* ---------- No aplica ---------- */
+  .cond-wrap{display:flex; flex-direction:column; gap:8px;}
+  .na-row{
+    display:flex; gap:12px; align-items:center; cursor:pointer;
+    margin-left:16px; padding:10px 14px; min-height:52px;
+    background:#141414; border:2px dashed #4a4a4a; border-radius:12px;
+    font-size:17px; font-weight:700; color:var(--gray-text);
+  }
+  .na-row input[type="checkbox"]{
+    appearance:none; -webkit-appearance:none;
+    width:30px; height:30px; flex:0 0 30px; margin:0;
+    border:3px solid #6b6b6b; border-radius:8px; background:#1c1c1c; cursor:pointer; position:relative;
+  }
+  .na-row input[type="checkbox"]:checked{background:var(--green); border-color:var(--green-bright);}
+  .na-row input[type="checkbox"]:checked::after{
+    content:"\u2713"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:20px; font-weight:900; line-height:1;
+  }
+  .na-row input[type="checkbox"]:focus-visible{outline:3px solid #7ED492; outline-offset:2px;}
+  .na-row.checked{border-color:var(--green-bright); border-style:solid; background:#0c1a0f; color:#fff;}
+  .version-line{font-size:15px; font-weight:700; color:var(--gray-mid); margin:2px 0 0;}
   /* ---------- Legal + confirm ---------- */
   .legal{
     margin-top:34px; border:2px solid #7a2e2e; background:#1d0d0d; border-radius:14px; padding:18px;
@@ -237,7 +258,7 @@
   <div class="progress-top">
     <div>
       <div class="progress-label">PROGRESO <span>· RIDER 2026</span></div>
-      <div class="progress-count" id="progressCount">0 de 31 pasos completados</div>
+      <div class="progress-count" id="progressCount">0 de 29 pasos completados</div>
     </div>
     <div class="progress-pct" id="progressPct">0%</div>
   </div>
@@ -252,8 +273,9 @@
       <div class="brand-line"><span class="brand-dot"></span> Producciones StereoLeo · DJ Leonel Rojas</div>
       <h1>RIDER TÉCNICO 2026<br><span class="green">— LEONEL ROJAS</span></h1>
       <p class="subtitle">Checklist del proveedor: lee cada ítem, márcalo cuando esté garantizado y completa tus datos.</p>
+      <p class="version-line">Versión del rider: Rider Técnico 2026 — actualización 09/12/2026</p>
       <div class="howto">
-        <p>👉 El botón <strong>«Confirmo que cumplo todo el rider»</strong> solo se activa cuando marques el <strong>100% de los ítems</strong> y llenes los <strong>5 datos obligatorios</strong>. Sin eso, no se puede confirmar.</p>
+        <p>👉 El botón <strong>«Confirmo que cumplo todo el rider»</strong> solo se activa cuando marques el <strong>100% de los ítems</strong> y llenes los <strong>5 datos obligatorios</strong>. Sin eso, no se puede confirmar. En los puntos que no apliquen a tu evento, marca la opción <strong>«No aplica»</strong>: cuenta como punto cumplido.</p>
       </div>
     </header>
 
@@ -286,18 +308,19 @@
 
     <section aria-labelledby="backline-title">
       <h2 class="section-title" id="backline-title">BACKLINE</h2>
-      <p class="section-sub">Ítems 1 y 2 · Toca cada ítem para marcarlo.</p>
+      <p class="section-sub">Ítems 1 al 3 · Toca cada ítem para marcarlo.</p>
       <div class="items">
         <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">1</span><span class="item-text">2, 3 o 4 reproductores Pioneer CDJ-3000, enlazados por red, con el firmware actualizado. (Con solo 2 equipos, el DJ no responde por la falla de uno de ellos.)</span></label>
         <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">2</span><span class="item-text">1 mezclador Pioneer DJM-V10-LF, DJM-V10, DJM-900NXS2 o DJM-900NXS, enlazado con los reproductores mediante switch de red.</span></label>
+        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">3</span><span class="item-text"><strong>ESTADO DE LOS EQUIPOS — OBLIGATORIO:</strong> Todos los CDJs, controladoras autorizadas y mezcladores deben estar en perfecto estado físico, electrónico y operativo. El proveedor comprueba botones, perillas, faders, crossfader, jogs, pantallas, efectos, canales, entradas, salidas, puertos USB, red y corriente. No se aceptan fallas, piezas flojas, desgastadas o incompletas. Si algo falla, el proveedor lo repara o lo sustituye con un mínimo de tres (3) horas de anticipación al show. Leonel Rojas puede interrumpir o suspender su presentación en cualquier momento si, a su criterio profesional, hay equipos en mal estado o con fallas que comprometan la calidad, continuidad o seguridad de su actuación. Cualquier consecuencia por incumplimiento es responsabilidad del proveedor.</span></label>
       </div>
     </section>
 
     <section aria-labelledby="conexion-title">
       <h2 class="section-title" id="conexion-title">CONEXIÓN — RESPONSABILIDAD TOTAL DEL PROVEEDOR</h2>
-      <p class="section-sub">Ítem 3 · Marca el punto general y también cada uno de los 8 específicos: cada específico tiene su propia casilla.</p>
+      <p class="section-sub">Ítem 4 · Marca el punto general y también cada uno de los 8 específicos: cada específico tiene su propia casilla.</p>
       <div class="general-card">
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">3</span><span class="item-text"><strong>CONEXIÓN COMPLETA A CARGO DEL PROVEEDOR.</strong> El proveedor suministra, instala y prueba TODO el cableado de conexión (datos, audio y corriente) antes de la llegada del DJ. Leonel Rojas solo trae su laptop (cualquiera de sus dos Mac) con su cargador, dos pendrives, sus audífonos y su caja de sampler: no trae cables, hub ni adaptadores. Él llega a conectar su laptop y arrancar. Este punto incluye, como mínimo, los siguientes específicos:</span></label>
+        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">4</span><span class="item-text"><strong>CONEXIÓN COMPLETA A CARGO DEL PROVEEDOR.</strong> El proveedor suministra, instala y prueba TODO el cableado de conexión (datos, audio y corriente) antes de la llegada del DJ. Leonel Rojas solo trae su laptop (cualquiera de sus dos Mac) con su cargador, dos pendrives, sus audífonos y su caja de sampler: no trae cables, hub ni adaptadores. Él llega a conectar su laptop y arrancar. Este punto incluye, como mínimo, los siguientes específicos:</span></label>
         <ul class="specifics">
           <li><label class="spec-item"><input type="checkbox" class="rider-check"><span class="spec-body"><span class="spec-tag">RED</span><strong>Switch Ethernet Gigabit externo con sus cables de red (PRO DJ LINK).</strong> El mezclador tiene un solo puerto LINK — no trae switch integrado —, así que el switch es obligatorio: 1 cable Ethernet Cat5e apantallado (STP) por equipo: 3 cables con 2 reproductores, 4 con 3 y 5 con 4 (uno por reproductor y uno del switch al mezclador).</span></label></li>
           <li><label class="spec-item"><input type="checkbox" class="rider-check"><span class="spec-body"><span class="spec-tag">AUDIO DECKS</span><strong>Audio de cada reproductor al mezclador:</strong> 1 cable digital coaxial S/PDIF por reproductor (vía preferida) o 1 juego RCA estéreo por reproductor. Una sola vía por reproductor, en el canal que corresponde a su número.</span></label></li>
@@ -306,7 +329,7 @@
           <li><label class="spec-item"><input type="checkbox" class="rider-check"><span class="spec-body"><span class="spec-tag">MONITORES</span><strong>Cable de audio del mezclador a los monitores de cabina:</strong> par de cables TRS balanceados de 6,35&nbsp;mm desde la salida BOOTH del mezclador a cada monitor. El volumen de los monitores lo controla el DJ desde el mezclador (BOOTH LEVEL), independiente del volumen de la sala.</span></label></li>
           <li><label class="spec-item"><input type="checkbox" class="rider-check"><span class="spec-body"><span class="spec-tag">SAMPLER</span><strong>Conexión de la caja de sampler del DJ:</strong> cables para conectarla a un canal libre del mezclador (juego RCA o jack TS de 6,35&nbsp;mm) o por el bucle SEND/RETURN del mezclador.</span></label></li>
           <li><label class="spec-item"><input type="checkbox" class="rider-check"><span class="spec-body"><span class="spec-tag">CORRIENTE</span><strong>Tres tomas de corriente libres en el booth, exclusivas para el DJ</strong> — una para el cargador de su laptop, una para su caja de sampler y una de repuesto —, cada una un receptáculo hembra de <strong>tres contactos con puesta a tierra física: fase, neutro y tierra</strong>. No se aceptan tomas de dos contactos ni adaptadores que anulen la tierra. Cómo conecte el proveedor sus propios equipos es asunto suyo: estas tres tomas son aparte y deben quedar libres para el DJ. <strong>Si por falta de conexión a tierra se daña la laptop o el sampler del DJ, el proveedor de sonido asume el costo de la reparación o reposición del equipo dañado.</strong></span></label></li>
-          <li><label class="spec-item"><input type="checkbox" class="rider-check"><span class="spec-body"><span class="spec-tag">PRUEBA</span><strong>El proveedor hace la prueba completa de todo el sistema el día del evento, antes de la llegada del DJ, y envía las pruebas de esa prueba</strong>, que confirmen que todo quedó sonando y funcionando. Leonel Rojas llega 30 minutos antes del evento, solo a conectar su laptop y tocar (plug and play).</span></label></li>
+          <li><label class="spec-item"><input type="checkbox" class="rider-check"><span class="spec-body"><span class="spec-tag">PRUEBA</span><strong>El proveedor garantiza la prueba y el funcionamiento total de todos los equipos y conexiones antes del evento.</strong> Si algo falla, el proveedor lo repara o lo sustituye con al menos tres (3) horas de anticipación al show. El proveedor hace la prueba completa y envía las pruebas de esa prueba antes de la llegada de Leonel Rojas, que llega 30 minutos antes del evento, solo a conectar su laptop y tocar (plug and play).</span></label></li>
         </ul>
         <p class="sources">Datos técnicos verificados el 7 de diciembre de 2026, según manuales y especificaciones oficiales de Pioneer DJ: <a href="https://www.manualslib.com/manual/1909473/Pioneer-Dj-Cdj-3000.html?page=29" target="_blank" rel="noopener">Manual CDJ-3000 — conexiones (pág. 29)</a> · <a href="https://www.pioneerdj.com/en/product/dj-players-turntables/cdj-3000/" target="_blank" rel="noopener">CDJ-3000 — Pioneer DJ</a> · <a href="https://www.pioneerdj.com/en/product/dj-mixers/djm-a9/" target="_blank" rel="noopener">DJM-A9 — Pioneer DJ</a> · <a href="https://www.manua.ls/pioneer/djm-900nxs2/manual?p=9" target="_blank" rel="noopener">Manual DJM-900NXS2 — conexión USB</a>.</p>
       </div>
@@ -314,49 +337,45 @@
 
     <section aria-labelledby="booth-title">
       <h2 class="section-title" id="booth-title">DJ BOOTH</h2>
-      <p class="section-sub">Ítems 4 al 8</p>
+      <p class="section-sub">Ítems 5 al 9</p>
       <div class="items">
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">4</span><span class="item-text">Superficie de trabajo del booth a 1,10 metros de altura (medida hasta donde se apoyan los equipos), tomando en cuenta el tamaño y la altura de los equipos que van montados sobre ella. Una superficie más baja deja al DJ trabajando demasiado bajo y no se acepta.</span></label>
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">5</span><span class="item-text">Mesa o booth de 2 metros de ancho por 1 metro de profundidad, donde quepan cómodamente los reproductores, el mezclador, la laptop y un controlador de efectos.</span></label>
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">6</span><span class="item-text">El booth debe estar sobre una tarima o un área rígida y nivelada.</span></label>
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">7</span><span class="item-text">Espacio libre de racks y cableado en la parte de atrás del booth.</span></label>
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">8</span><span class="item-text">Delante del booth no debe haber ningún elemento que sobrepase su altura ni obstaculice la visibilidad del DJ con el público.</span></label>
+        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">5</span><span class="item-text">Superficie de trabajo del booth a 1,10 metros de altura (medida hasta donde se apoyan los equipos), tomando en cuenta el tamaño y la altura de los equipos que van montados sobre ella. Una superficie más baja deja al DJ trabajando demasiado bajo y no se acepta.</span></label>
+        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">6</span><span class="item-text">Mesa o booth de 2 metros de ancho por 1 metro de profundidad, donde quepan cómodamente los reproductores, el mezclador, la laptop y un controlador de efectos.</span></label>
+        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">7</span><span class="item-text">El booth debe estar sobre una tarima o un área rígida y nivelada.</span></label>
+        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">8</span><span class="item-text">Espacio libre de racks y cableado en la parte de atrás del booth.</span></label>
+        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">9</span><span class="item-text">Delante del booth no debe haber ningún elemento que sobrepase su altura ni obstaculice la visibilidad del DJ con el público.</span></label>
       </div>
     </section>
 
     <section aria-labelledby="dj-title">
       <h2 class="section-title" id="dj-title">REQUERIMIENTOS DEL DJ</h2>
-      <p class="section-sub">Ítems 9 al 14</p>
+      <p class="section-sub">Ítems 10 al 15</p>
       <div class="items">
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">9</span><span class="item-text">2 monitores de salida de audio, con el control de volumen de los monitores asignado al DJ desde el mezclador.</span></label>
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">10</span><span class="item-text">Stand para laptop y 1 micrófono profesional inalámbrico.</span></label>
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">11</span><span class="item-text">Banco tipo barra (taburete — así se llama en España), de aproximadamente 80 cm de altura.</span></label>
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">12</span><span class="item-text">Iluminación en el sitio donde van los equipos del DJ con los cuales se va a trabajar.</span></label>
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">13</span><span class="item-text">En caso de que el evento cuente con pantallas LED, colocar los visuales de DJ Leonel Rojas, que él proveerá en un pen drive.</span></label>
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">14</span><span class="item-text">En caso de compartir tarima con otro talento, la ubicación de Leonel Rojas debe asegurar su visibilidad al público, sin elementos que obstaculicen su performance.</span></label>
+        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">10</span><span class="item-text">2 monitores de salida de audio, con el control de volumen de los monitores asignado al DJ desde el mezclador.</span></label>
+        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">11</span><span class="item-text">Stand para laptop y 1 micrófono profesional inalámbrico.</span></label>
+        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">12</span><span class="item-text">Banco tipo barra (taburete — así se llama en España), de aproximadamente 80 cm de altura.</span></label>
+        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">13</span><span class="item-text">Iluminación en el sitio donde van los equipos del DJ con los cuales se va a trabajar.</span></label>
+        <div class="cond-wrap">
+          <label class="item"><input type="checkbox" class="rider-check" data-cond="led"><span class="item-num">14</span><span class="item-text">En caso de que el evento cuente con pantallas LED, colocar los visuales de DJ Leonel Rojas, que él proveerá en un pen drive.</span></label>
+          <label class="na-row"><input type="checkbox" class="na-check" data-cond="led"><span>No aplica — el evento no tiene pantallas LED</span></label>
+        </div>
+        <div class="cond-wrap">
+          <label class="item"><input type="checkbox" class="rider-check" data-cond="tarima"><span class="item-num">15</span><span class="item-text">En caso de compartir tarima con otro talento, la ubicación de Leonel Rojas debe asegurar su visibilidad al público, sin elementos que obstaculicen su performance.</span></label>
+          <label class="na-row"><input type="checkbox" class="na-check" data-cond="tarima"><span>No aplica — no se comparte tarima con otro talento</span></label>
+        </div>
       </div>
     </section>
 
     <section aria-labelledby="sonido-title">
-      <h2 class="section-title" id="sonido-title">SONIDO Y PRUEBA DE SONIDO</h2>
-      <p class="section-sub">Ítems 15 y 16</p>
+      <h2 class="section-title" id="sonido-title">SONIDO</h2>
+      <p class="section-sub">Ítem 16 · La prueba de sonido está incluida en el punto 4 (específico PRUEBA).</p>
       <div class="items">
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">15</span><span class="item-text">Es responsabilidad del PROVEEDOR colocar los equipos de sonido acordes al espacio y a la cantidad de gente.</span></label>
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">16</span><span class="item-text">El proveedor hace la PRUEBA DE SONIDO el día del evento, antes de la llegada del DJ: Leonel Rojas llega 30 minutos antes del evento, simplemente a plug and play.</span></label>
-      </div>
-    </section>
-
-    <section aria-labelledby="foto-title">
-      <h2 class="section-title" id="foto-title">FOTO DEL EQUIPO — APROBACIÓN PREVIA</h2>
-      <p class="section-sub">Ítems 17 y 18</p>
-      <div class="items">
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">17</span><span class="item-text">A más tardar el día anterior al evento, el contratante o el proveedor enviará una foto real del equipo y del booth, tal como quedarán instalados para el evento.</span></label>
-        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">18</span><span class="item-text">Leonel Rojas debe aprobar ese equipo por escrito (mensaje o correo). Sin la foto, o sin su aprobación, el DJ no se hace responsable del resultado de la presentación.</span></label>
+        <label class="item"><input type="checkbox" class="rider-check"><span class="item-num">16</span><span class="item-text">Es responsabilidad del PROVEEDOR colocar los equipos de sonido acordes al espacio y a la cantidad de gente.</span></label>
       </div>
     </section>
 
     <div class="legal" role="note">
-      <p>EL DJ SE LIBERA DE RESPONSABILIDADES SI ALGUNO DE ESTOS PUNTOS NO SE CUMPLE.</p>
+      <p>LEONEL ROJAS SE LIBERA DE RESPONSABILIDAD ÚNICAMENTE POR LAS CONSECUENCIAS DERIVADAS DEL INCUMPLIMIENTO DEL PROVEEDOR DE ESTE RIDER. CUALQUIER CONSECUENCIA POR ESE INCUMPLIMIENTO ES RESPONSABILIDAD DEL PROVEEDOR.</p>
     </div>
     <p class="contacts">Contacto: <a href="mailto:leonelrojas@gmail.com">leonelrojas@gmail.com</a> · <a href="tel:+584143109136">0414 310 91 36</a></p>
 
@@ -372,8 +391,8 @@
   <div id="doneView" aria-live="polite">
     <div class="done-card">
       <div class="done-check" aria-hidden="true">✓</div>
-      <h2>¡CONFIRMACIÓN REGISTRADA!</h2>
-      <p class="lead">Confirmaste el 100% del Rider Técnico 2026. Ahora envía tu confirmación por WhatsApp para que quede por escrito.</p>
+      <h2>¡COMPROBANTE DE CONFIRMACIÓN!</h2>
+      <p class="lead">Confirmaste el 100% del Rider Técnico 2026. Este es tu comprobante: envíalo por WhatsApp para que quede por escrito.</p>
       <div class="summary">
         <dl>
           <div><dt>Nombre</dt><dd id="d-nombre">—</dd></div>
@@ -382,6 +401,7 @@
           <div><dt>Fecha del evento</dt><dd id="d-fecha">—</dd></div>
           <div><dt>Ciudad</dt><dd id="d-ciudad">—</dd></div>
           <div><dt>Confirmado el</dt><dd id="d-cuando">—</dd></div>
+          <div><dt>Versión del rider</dt><dd>Rider Técnico 2026 — actualización 09/12/2026</dd></div>
         </dl>
       </div>
       <a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener">💬 Enviar confirmación por WhatsApp</a>
@@ -396,6 +416,7 @@
 <script>
 (function(){
   var checks = Array.prototype.slice.call(document.querySelectorAll('.rider-check'));
+  var naChecks = Array.prototype.slice.call(document.querySelectorAll('.na-check'));
   var fieldIds = ['f-nombre','f-empresa','f-evento','f-fecha','f-ciudad'];
   var fields = fieldIds.map(function(id){ return document.getElementById(id); });
   var fill = document.getElementById('progressFill');
@@ -403,13 +424,26 @@
   var countEl = document.getElementById('progressCount');
   var confirmBtn = document.getElementById('confirmBtn');
   var confirmHint = document.getElementById('confirmHint');
-  var TOTAL_STEPS = checks.length + fields.length; // 26 ítems (18 + 8 específicos) + 5 datos = 31
+  var TOTAL_STEPS = checks.length + fields.length; // 24 ítems (16 numerados + 8 específicos) + 5 datos = 29; «No aplica» cuenta como cumplido en los 2 puntos condicionados
 
   function fieldsFilled(){
     return fields.filter(function(f){ return f.value.trim().length > 0; }).length;
   }
+  function pairedNa(c){
+    var key = c.getAttribute('data-cond');
+    if (!key) return null;
+    for (var i = 0; i < naChecks.length; i++){
+      if (naChecks[i].getAttribute('data-cond') === key) return naChecks[i];
+    }
+    return null;
+  }
+  function checkDone(c){
+    if (c.checked) return true;
+    var na = pairedNa(c);
+    return !!(na && na.checked);
+  }
   function checksDone(){
-    return checks.filter(function(c){ return c.checked; }).length;
+    return checks.filter(checkDone).length;
   }
   function update(){
     var cd = checksDone();
@@ -424,7 +458,11 @@
     });
     checks.forEach(function(c){
       var label = c.closest('.item') || c.closest('li');
-      if (label) { if (c.checked) label.classList.add('checked'); else label.classList.remove('checked'); }
+      if (label) { if (checkDone(c)) label.classList.add('checked'); else label.classList.remove('checked'); }
+    });
+    naChecks.forEach(function(n){
+      var row = n.closest('.na-row');
+      if (row) { if (n.checked) row.classList.add('checked'); else row.classList.remove('checked'); }
     });
     var ready = (cd === checks.length && fd === fields.length);
     confirmBtn.disabled = !ready;
@@ -443,7 +481,16 @@
     return ready;
   }
 
-  checks.forEach(function(c){ c.addEventListener('change', update); });
+  checks.forEach(function(c){ c.addEventListener('change', function(){
+    if (c.checked) { var na = pairedNa(c); if (na) na.checked = false; }
+    update();
+  }); });
+  naChecks.forEach(function(n){ n.addEventListener('change', function(){
+    if (n.checked) {
+      checks.forEach(function(c){ if (c.getAttribute('data-cond') === n.getAttribute('data-cond')) c.checked = false; });
+    }
+    update();
+  }); });
   fields.forEach(function(f){
     f.addEventListener('input', update);
     f.addEventListener('change', update);
@@ -485,7 +532,7 @@
     document.getElementById('d-ciudad').textContent = ciudad;
     document.getElementById('d-cuando').textContent = cuando;
 
-    var msg = 'CONFIRMACIÓN RIDER LEONEL ROJAS 2026 — Confirmo que cumplimos el 100% de los ítems del Rider Técnico 2026 de Leonel Rojas. Nombre: ' + nombre + '. Empresa/proveedor: ' + empresa + '. Evento: ' + evento + '. Fecha del evento: ' + (fechaBonita || fechaRaw) + '. Ciudad: ' + ciudad + '. Confirmado el ' + cuando + '.';
+    var msg = 'CONFIRMACIÓN RIDER LEONEL ROJAS 2026 — Confirmo que cumplimos el 100% de los ítems del Rider Técnico 2026 de Leonel Rojas. Nombre: ' + nombre + '. Empresa/proveedor: ' + empresa + '. Evento: ' + evento + '. Fecha del evento: ' + (fechaBonita || fechaRaw) + '. Ciudad: ' + ciudad + '. Confirmado el ' + cuando + '. Versión del rider: Rider Técnico 2026 — actualización 09/12/2026.';
     document.getElementById('waBtn').href = 'https://wa.me/584143109136?text=' + encodeURIComponent(msg);
 
     document.getElementById('formView').style.display = 'none';
