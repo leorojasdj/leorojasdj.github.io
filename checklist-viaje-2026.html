@@ -45,7 +45,14 @@
   .s-personal .section-title { color: var(--accent2); }
   .s-ropa .section-title { color: #c084fc; }
   .s-tech .section-title { color: var(--accent4); }
+  .s-descanso .section-title { color: #93c5fd; }
   .s-salida .section-title { color: #fb923c; }
+  .badge-q { background: rgba(91,224,160,0.12); color: var(--accent2); border: 1px solid rgba(91,224,160,0.35); font-weight: 500; }
+  .days-panel { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .day-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; text-align: center; }
+  .day-box label { display: block; font-size: 0.62rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .day-box input { width: 74px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--accent); font-family: 'DM Mono', monospace; font-size: 1.15rem; font-weight: 500; text-align: center; padding: 5px 4px; }
+  .day-box input:focus { outline: none; border-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -55,86 +62,75 @@
   <div class="progress-wrap"><div class="progress-bar" id="pb" style="width:0%"></div></div>
   <div class="progress-label" id="pl">0 / 0 listo</div>
   <button class="reset-btn" onclick="resetAll()">↺ Reiniciar todo</button>
+  <div class="days-panel">
+    <div class="day-box"><label>Días de viaje</label><input type="number" id="dv" min="0" max="60" inputmode="numeric" onchange="setDays()"></div>
+    <div class="day-box"><label>Días de trabajo</label><input type="number" id="dt" min="0" max="60" inputmode="numeric" onchange="setDays()"></div>
+  </div>
 </header>
 <div id="app"></div>
 <script>
 const SECTIONS = [
   { id:"docs", icon:"🪪", cls:"s-docs", title:"Documentos & Efectivo", items:[
     {l:"Cédula venezolana", b:"c"},
-    {l:"Pasaporte internacional", b:"c"},
-    {l:"Documento europeo", b:"c"},
+    {l:"Pasaporte europeo", b:"c"},
+    {l:"Pasaporte venezolano", b:"c"},
     {l:"Cash para taxi", b:"c"},
-    {l:"Cash para gastos del viaje", b:"c"}
+    {l:"Cash para gastos de viaje", b:"c"},
+    {l:"Revisión de tarjetas de crédito", b:"c"},
+    {l:"Revisión de chip internacional", b:"c"}
   ]},
   { id:"health", icon:"💊", cls:"s-health", title:"Bolso de Medicamentos", items:[
-    {l:"— RECETADOS FIJOS —", header:true},
     {l:"Idoxen", b:"c"},
     {l:"Tada", b:"c"},
-    {l:"— DOLOR & INFLAMACIÓN —", header:true},
     {l:"Acetaminofén"},
-    {l:"Diclofenaco potásico (pastillas)"},
-    {l:"Diclofenaco crema"},
-    {l:"— DIGESTIVO —", header:true},
-    {l:"Tums (acción inmediata)"},
-    {l:"Omeprazol (mantenimiento)"},
-    {l:"— ALERGIAS —", header:true},
-    {l:"Loratadina"},
-    {l:"— NARIZ —", header:true},
-    {l:"Oximetazolina"},
-    {l:"— OJOS —", header:true},
-    {l:"Gotas lubricantes"},
-    {l:"— PIEL —", header:true},
-    {l:"Ketoconazol crema (dermatitis)"},
-    {l:"Dermasol líquido (protector solar)"},
-    {l:"— BÁSICO —", header:true},
-    {l:"Curitas"},
-    {l:"Férula", b:"c"}
+    {l:"Tums o Omeprazol"},
+    {l:"Gotas lubricantes (ojos)"},
+    {l:"Gotas para la nariz"},
+    {l:"Ketoconazol crema"},
+    {l:"Ketoconazol champú"},
+    {l:"Férula", b:"c"},
+    {l:"Crema hidratante"}
   ]},
   { id:"personal", icon:"🧴", cls:"s-personal", title:"Bolso Limpieza Personal", items:[
     {l:"— BÁSICO —", header:true},
-    {l:"Jabón corporal (mini)"},
-    {l:"Shampoo (mini)"},
-    {l:"Acondicionador / enjuague (mini)"},
+    {l:"Jabón corporal"},
+    {l:"Champú"},
+    {l:"Acondicionador"},
     {l:"Pasta dental"},
     {l:"Cepillo de dientes"},
     {l:"Desodorante"},
     {l:"Hilo dental"},
     {l:"— CABELLO & BARBA —", header:true},
-    {l:"Crema para el cabello"},
-    {l:"Mousse"},
     {l:"Aceite de barba"},
     {l:"Cepillo de barba"},
     {l:"— EXTRA —", header:true},
-    {l:"Mini crema hidratante facial"},
     {l:"Cortaúñas"}
   ]},
   { id:"ropa", icon:"👕", cls:"s-ropa", title:"Ropa", items:[
-    {l:"Ropa interior / boxers"},
-    {l:"Medias"},
-    {l:"Franelas / camisetas"},
-    {l:"Chemises (casual)"},
-    {l:"Camisa de trabajo DJ", b:"w"},
-    {l:"Pantalones (casual)"},
-    {l:"Pantalón de trabajo DJ", b:"w"},
-    {l:"Bermudas"},
-    {l:"Traje de baño / shorts"},
-    {l:"Chaqueta / saco de trabajo DJ", b:"w"},
-    {l:"Correa"},
-    {l:"Cholas (sandalias)"},
-    {l:"Zapatos casual"},
-    {l:"Zapatos para trabajar DJ", b:"w"},
-    {l:"Gorra"},
-    {l:"Poncho / impermeable"},
-    {l:"Plancha de ropa"}
+    {l:"Ropa interior", q:"v"},
+    {l:"Boxers", q:{f:1}},
+    {l:"Medias", q:"v"},
+    {l:"Franelas", q:{p:0.9}},
+    {l:"Camisas casuales", q:{p:0.1}},
+    {l:"Camisa de trabajo DJ", b:"w", q:"t"},
+    {l:"Pantalones casuales", q:{p:0.29}},
+    {l:"Pantalón de trabajo DJ", b:"w", q:{f:1}},
+    {l:"Bermudas", q:{p:0.29}},
+    {l:"Traje de baño o shorts", q:{f:1}},
+    {l:"Chaqueta o saco de trabajo DJ", b:"w", q:{f:1}},
+    {l:"Correa", q:{f:1}},
+    {l:"Cholas", q:{f:1}},
+    {l:"Zapato para trabajar DJ", b:"w", q:{f:1}},
+    {l:"Gorra", q:{f:1}}
   ]},
   { id:"tech", icon:"🎧", cls:"s-tech", title:"Tech & Equipo DJ", items:[
     {l:"— TECH PERSONAL —", header:true},
     {l:"Laptop", b:"c"},
     {l:"Cargador de laptop", b:"c"},
-    {l:"iPad"},
+    {l:"iPad", b:"c"},
     {l:"Cargadores de teléfono", b:"c"},
     {l:"Battery pack / powerbank"},
-    {l:"Regleta multi-USB"},
+    {l:"Regleta para carga de cableado"},
     {l:"GoPro"},
     {l:"Neck support (vuelo)"},
     {l:"Vape / cigarrillo electrónico"},
@@ -143,12 +139,12 @@ const SECTIONS = [
     {l:"Disco duro con temas para la fiesta", b:"w"},
     {l:"Pen drive de repuesto", b:"w"},
     {l:"Cable USB para CDJs (x3)", b:"w"},
-    {l:"HUB USB powered", b:"w"},
-    {l:"Controller + cable RCA (si aplica)", b:"w"},
+    {l:"HUB USB-C", b:"w"},
+    {l:"Controller + cables (si aplica)", b:"w"},
     {l:"Stand para laptop", b:"w"},
-    {l:"Ty-wraps", b:"w"},
-    {l:"Protectores de oído (trabajo)", b:"w"},
-    {l:"— DESCANSO —", header:true},
+    {l:"Protectores de oído (trabajo)", b:"w"}
+  ]},
+  { id:"descanso", icon:"😴", cls:"s-descanso", title:"Descanso", items:[
     {l:"Antifaz para dormir"},
     {l:"Headphones para dormir"}
   ]},
@@ -165,6 +161,23 @@ const SECTIONS = [
 ];
 
 const KEY = 'viaje2026_v2';
+const DKEY = 'viaje2026_days';
+let days = { v: 7, t: 0 };
+try { const d = JSON.parse(localStorage.getItem(DKEY)); if (d && typeof d.v === 'number') days = d; } catch {}
+function saveDays() { try { localStorage.setItem(DKEY, JSON.stringify(days)); } catch {} }
+function setDays() {
+  days.v = Math.max(0, parseInt(document.getElementById('dv').value) || 0);
+  days.t = Math.max(0, parseInt(document.getElementById('dt').value) || 0);
+  saveDays(); render();
+}
+function qty(item) {
+  if (!item.q) return null;
+  if (item.q === 'v') return days.v;
+  if (item.q === 't') return days.t;
+  if (item.q.f) return item.q.f;
+  if (item.q.p) return Math.max(1, Math.round(days.v * item.q.p));
+  return null;
+}
 let state = {};
 try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
 
@@ -202,10 +215,12 @@ function render() {
       }
       const k = ikey(sec.id, i);
       const chk = !!state[k];
+      const n = qty(item);
+      const qbadge = (n !== null && n > 0) ? '<span class="badge badge-q">×' + n + '</span>' : '';
       const badge = item.b==='c' ? '<span class="badge badge-c">CLAVE</span>' : item.b==='w' ? '<span class="badge badge-w">DJ</span>' : '';
       return `<div class="item${chk?' checked':''}" onclick="toggleItem('${sec.id}',${i})">
         <div class="checkbox">${chk?'✓':''}</div>
-        <div class="label">${item.l}</div>${badge}
+        <div class="label">${item.l}</div>${qbadge}${badge}
       </div>`;
     }).join('');
 
@@ -232,6 +247,8 @@ function toggleItem(sid, i) {
   render();
 }
 function resetAll() { if(confirm('¿Reiniciar toda la lista?')){ state={}; save(); render(); } }
+document.getElementById('dv').value = days.v;
+document.getElementById('dt').value = days.t;
 render();
 </script>
 </body>
