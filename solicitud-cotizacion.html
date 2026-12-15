@@ -200,7 +200,7 @@
   .section-body{padding:18px; display:grid; gap:18px}
   .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
   @media (max-width:560px){ .grid-2{grid-template-columns:1fr} .grid-2.time-grid{grid-template-columns:1fr 1fr} }
-  @media (max-width:380px){ .grid-2.time-grid{grid-template-columns:1fr} }
+  .grid-2.time-grid{grid-template-columns:1fr 1fr}
 
   .field{display:grid; gap:8px}
   .field label{
@@ -474,7 +474,7 @@
         <div class="field" data-field>
           <label><span class="num">9</span><span>¿Qué necesitas?<small>Elige una opción.</small></span></label>
           <div class="opts" role="radiogroup" aria-label="Tipo de servicio">
-            <label class="opt"><input type="radio" name="modalidad" value="Solo talento (DJ Leonel Rojas)"><span>Solo talento<small>Solo el DJ. El sonido y los equipos los proveerá un tercero.</small></span></label>
+            <label class="opt"><input type="radio" name="modalidad" value="Solo talento (DJ Leonel Rojas)"><span>Solo talento<small>Solo el DJ, con su pendrive y sus audífonos. El sonido y los equipos los proveerá un tercero.</small></span></label>
             <label class="opt"><input type="radio" name="modalidad" value="Talento + producción"><span>Talento + producción<small>El DJ Leonel Rojas, además de su presentación, asesora la producción integral del evento: audio, visuales y stage.</small></span></label>
           </div>
           <p class="help"><strong>Talento adicional:</strong> si necesitas algún talento adicional (otro DJ, cantante, animador u otro), debes comunicarlo previamente a Leonel para comprobarlo antes de cotizar.</p>
@@ -487,7 +487,6 @@
             <label class="opt"><input type="radio" name="tamano" value="Equipo para 100 a 250 personas"><span>De 100 a 250 personas</span></label>
             <label class="opt"><input type="radio" name="tamano" value="Equipo para 250 personas en adelante"><span>De 250 en adelante</span></label>
             <label class="opt"><input type="radio" name="tamano" value="No aplica (solo talento)"><span>No aplica — solo talento</span></label>
-            <label class="opt"><input type="radio" name="tamano" value="No lo sé todavía"><span>No lo sé todavía</span></label>
           </div>
         </div>
 
