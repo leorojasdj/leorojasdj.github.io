@@ -474,8 +474,8 @@
         <div class="field" data-field>
           <label><span class="num">9</span><span>¿Qué necesitas?<small>Elige una opción.</small></span></label>
           <div class="opts" role="radiogroup" aria-label="Tipo de servicio">
-            <label class="opt"><input type="radio" name="modalidad" value="Solo talento (DJ Leonel Rojas)"><span>Solo talento<small>Solo el DJ; el sonido y los equipos los pone otro proveedor.</small></span></label>
-            <label class="opt"><input type="radio" name="modalidad" value="Talento + producción (equipos)"><span>Talento + producción<small>El DJ con sonido y equipos de Producciones StereoLeo.</small></span></label>
+            <label class="opt"><input type="radio" name="modalidad" value="Solo talento (DJ Leonel Rojas)"><span>Solo talento<small>Solo el DJ. El sonido y los equipos los proveerá un tercero.</small></span></label>
+            <label class="opt"><input type="radio" name="modalidad" value="Talento + producción"><span>Talento + producción<small>El DJ Leonel Rojas, además de su presentación, asesora la producción integral del evento: audio, visuales y stage.</small></span></label>
           </div>
           <p class="help"><strong>Talento adicional:</strong> si necesitas algún talento adicional (otro DJ, cantante, animador u otro), debes comunicarlo previamente a Leonel para comprobarlo antes de cotizar.</p>
         </div>
@@ -483,8 +483,9 @@
         <div class="field" data-field>
           <label><span class="num">10</span><span>Equipo solicitado<small>Si es solo talento, elige «No aplica».</small></span></label>
           <div class="opts" role="radiogroup" aria-label="Tamaño del equipo">
-            <label class="opt"><input type="radio" name="tamano" value="Equipo pequeño"><span>Equipo pequeño</span></label>
-            <label class="opt"><input type="radio" name="tamano" value="Equipo grande"><span>Equipo grande</span></label>
+            <label class="opt"><input type="radio" name="tamano" value="Equipo estándar (hasta 100 personas)"><span>Equipo estándar<small>Hasta 100 personas.</small></span></label>
+            <label class="opt"><input type="radio" name="tamano" value="Equipo para 100 a 250 personas"><span>De 100 a 250 personas</span></label>
+            <label class="opt"><input type="radio" name="tamano" value="Equipo para 250 personas en adelante"><span>De 250 en adelante</span></label>
             <label class="opt"><input type="radio" name="tamano" value="No aplica (solo talento)"><span>No aplica — solo talento</span></label>
             <label class="opt"><input type="radio" name="tamano" value="No lo sé todavía"><span>No lo sé todavía</span></label>
           </div>
@@ -494,6 +495,9 @@
           <label><span class="num">11</span><span>¿Qué más necesitas?<small>Marca todo lo que aplique.</small></span></label>
           <div class="opts">
             <label class="opt"><input type="checkbox" name="extras" value="Iluminación"><span>Iluminación</span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="LED"><span>LED</span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="Visuales"><span>Visuales</span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="Perfiles"><span>Perfiles</span></label>
             <label class="opt"><input type="checkbox" name="extras" value="Montaje"><span>Montaje</span></label>
             <label class="opt"><input type="checkbox" name="extras" value="Stage (tarima)"><span>Stage (tarima)</span></label>
             <label class="opt"><input type="checkbox" name="extras" value="Backline"><span>Backline</span></label>
@@ -502,7 +506,7 @@
         </div>
 
         <div class="field">
-          <label for="f-montaje-foto"><span class="num">+</span><span>¿Tienes un montaje que te haya gustado?<small>Opcional. Si seré tu proveedor de sonido y viste un montaje que te gustó, descríbelo aquí y envíame la foto por este mismo WhatsApp después de enviar el formulario.</small></span></label>
+          <label for="f-montaje-foto"><span class="num">+</span><span>¿Tienes un montaje que te haya gustado?<small>Opcional. Si voy con producción y viste un montaje que te gustó, descríbelo aquí y envíame la foto por este mismo WhatsApp después de enviar el formulario.</small></span></label>
           <textarea id="f-montaje-foto" name="montaje_foto" placeholder="Ej: El montaje de la boda de… / te envío la foto por WhatsApp"></textarea>
         </div>
       </div>
