@@ -260,6 +260,8 @@
 
   /* OPCIONES (radios y checks) */
   .opts{display:grid; gap:10px}
+  .opts-grid{grid-template-columns:1fr 1fr}
+  .opts-grid .opt.wide{grid-column:1 / -1}
   .opt{
     display:flex; align-items:center; gap:12px;
     background:var(--input-bg);
@@ -492,7 +494,7 @@
 
         <div class="field" data-field>
           <label><span class="num">11</span><span>¿Qué más necesitas?<small>Marca todo lo que aplique.</small></span></label>
-          <div class="opts">
+          <div class="opts opts-grid">
             <label class="opt"><input type="checkbox" name="extras" value="Iluminación"><span>Iluminación</span></label>
             <label class="opt"><input type="checkbox" name="extras" value="LED"><span>LED</span></label>
             <label class="opt"><input type="checkbox" name="extras" value="Visuales"><span>Visuales</span></label>
@@ -500,7 +502,14 @@
             <label class="opt"><input type="checkbox" name="extras" value="Montaje"><span>Montaje</span></label>
             <label class="opt"><input type="checkbox" name="extras" value="Stage (tarima)"><span>Stage (tarima)</span></label>
             <label class="opt"><input type="checkbox" name="extras" value="Backline"><span>Backline</span></label>
-            <label class="opt"><input type="checkbox" name="extras" value="Ninguno / no lo sé todavía"><span>Ninguno / no lo sé todavía</span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="Planta eléctrica"><span>Planta eléctrica</span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="CO2"><span>CO2</span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="Pirotecnia fría"><span>Pirotecnia fría</span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="Láser"><span>Láser</span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="Humo / atmósfera"><span>Humo / atmósfera</span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="Confeti"><span>Confeti</span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="DJ booth"><span>DJ booth</span></label>
+            <label class="opt wide"><input type="checkbox" name="extras" value="Ninguno / no lo sé todavía"><span>Ninguno / no lo sé todavía</span></label>
           </div>
         </div>
 
